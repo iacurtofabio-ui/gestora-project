@@ -5,7 +5,7 @@
 
 ---
 
-## 1. Stato — aggiornato al 04/11/2026
+## 1. Stato — aggiornato al 16/11/2026
 
 **Gestora v3.0.0 è in produzione dal 29/10/2026**, production ready: privacy, sicurezza, modulo
 dei pareri e vetrina. Il piano in sei fasi (F0-F5, deciso il 15/10/2026, nello
@@ -32,8 +32,14 @@ test su PostgreSQL vero, verdi in locale e in CI, che ora parte anche su `v3`.
 Chromium e Firefox, `npm run test:e2e`. Trovato e corretto un difetto di accessibilità (`V3-007`).
 **Controlli non funzionali chiusi il 05/11/2026** (`V3-001-T04`): esiti nel Piano di test, OWASP ZAP senza
 avvisi High. Pagine caricate su richiesta (`V3-009`), da rimisurare in produzione dopo il rilascio.
-**In corso dal 05/11/2026: `V3-001-T05`**, collaudo manuale di Fabio, poi `V3-001-T06`, ripristino del backup;
-capitoli 4 e 5 del libro approvati il 05/11/2026 (`V3-005-T04`, `T05`).
+**Prossimo passo: `V3-001-T05`**, collaudo manuale di Fabio (aperto il 05/11/2026, sessioni previste
+dal 30/11 al 06/12/2026), poi `V3-001-T06`, ripristino del backup; capitoli 4 e 5 del libro
+approvati il 05/11/2026 (`V3-005-T04`, `T05`). **Capitolo 6 (API REST) in bozza dal 07/11/2026**
+(`V3-005-T06`, anticipato), in attesa della revisione di Fabio.
+**Corretto il 07/11/2026 `V3-010`** (sviluppa Claude, commit `956b83d` del 09/11, su `v3`, rilascio in
+`V3-001-T08`): errori dei controller di autenticazione e setup nel formato comune `ErrorDetails`.
+Aperti nel foglio *Fix e Bug*: `V3-008` (modali senza descrizione, da smistare in `V3-001-T07`) e
+`V3-009` (corretto su `v3`, da rimisurare in produzione).
 Backend su **.NET 10 LTS** in produzione dal 16/10/2026 (`V2-017`), prima della fine del supporto
 a .NET 9 (10/11/2026).
 
@@ -55,7 +61,15 @@ con `Manutenzione__Attiva` su Azure e `VITE_MANUTENZIONE` su Vercel (`RUNBOOK.md
 | Vulnerabilità note nelle librerie | Dependabot su `main` il 29/10/2026: nessun avviso aperto (`deepmerge`, «low», solo sviluppo via `shadcn`, chiuso come tollerabile). AutoMapper 12.0.1 accettata. Entrambe in `BACKLOG.md`, *Rischi accettati* |
 | Branch | si lavora su **`v3`** (dal 02/11/2026, aperto da `v2`, che resta come storico); `main` è quello pubblicato in produzione (ultimo merge `d700520`, 02/11/2026, solo documenti; ultimo tag **`v3.1.0`**, 02/11/2026) |
 
-**Ultima cosa fatta** (02/11/2026): **fase 0 del piano di chiusura** (`V3-000`). Piano scritto nel
+**Ultima cosa fatta** (07-09/11/2026): `V3-010`, trovato scrivendo il capitolo 6 del libro. Alcune
+risposte d'errore di `AuthenticationUserController` e `SetupController` avevano nel corpo una stringa
+semplice o la lista degli errori di Identity, mentre il frontend legge `message` ed `errors`: l'utente
+vedeva una frase generica (link di conferma scaduto, ruolo già assegnato, reset della password).
+Nuovo `this.Errore(stato, messaggio)` (`ErroreControllerExtensions`), errori di Identity con
+`ErroriIdentity`: 26 risposte corrette, 7 test d'integrazione (`FormatoErroriTests`). Nessuna
+migration.
+
+**Fase 0 del piano di chiusura** (02/11/2026, `V3-000`). Piano scritto nel
 tracker e nei documenti (`V3-000-T02`, Claude); backup di novembre (`BACKUP-2026-11`,
 `gestora_2026-11-02.dump`; il primo tentativo era fallito per il percorso relativo, avviso in
 `RUNBOOK.md` §6); branch `v3` da `v2` (`V3-000-T01`); merge `v3` → `main` senza commit di unione e

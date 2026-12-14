@@ -1,6 +1,6 @@
 # Gestora v2 — cosa resta da fare
 
-Aggiornato il **04/11/2026**. Questo è **l'unico elenco valido** delle cose aperte: se una cosa
+Aggiornato il **16/11/2026**. Questo è **l'unico elenco valido** delle cose aperte: se una cosa
 non è scritta qui, non è in programma.
 
 Il foglio *Fix e Bug* del tracker resta il registro dettagliato dei difetti, il foglio *Task v3* la
@@ -60,11 +60,11 @@ gennaio e metà febbraio 2027. I passi, con l'ordine, sono nel foglio *Task v3* 
 | Sigla | Fase | Tipo | Cosa | Chi sviluppa | Stato |
 |---|---|---|---|---|---|
 | `V3-000` | 0 | studio | Riordino: tag `v3.1.0` con la sola `V2-028`, branch `v3`, piano scritto nei documenti e nel tracker. **Fatto il 02/11/2026** (tag su `d700520`) | Fabio + Claude | fatto |
-| `V3-001` | 1 | studio | **Piano di test e collaudo completo**: documento con casi di test, test d'integrazione dell'API su PostgreSQL vero, prove nel browser con Playwright, controlli non funzionali, collaudo manuale, ripristino di prova del backup, correzione dei difetti (`v3.1.x`). [Piano di test](https://claude.ai/artifact/FBgbeNHA5j6Q1vP18BMADT) approvato il 03/11/2026, collaudo chiuso entro il 13/12/2026 | da decidere passo per passo | in corso |
+| `V3-001` | 1 | studio | **Piano di test e collaudo completo**: documento con casi di test, test d'integrazione dell'API su PostgreSQL vero, prove nel browser con Playwright, controlli non funzionali, collaudo manuale, ripristino di prova del backup, correzione dei difetti (`v3.1.x`). [Piano di test](https://claude.ai/artifact/FBgbeNHA5j6Q1vP18BMADT) approvato il 03/11/2026, collaudo chiuso entro il 13/12/2026. Fatti i test d'integrazione, le prove nel browser e i controlli non funzionali (`T02`…`T04`); collaudo manuale di Fabio (`T05`) previsto dal 30/11 al 06/12/2026. Difetti trovati finora: `V3-007` (corretto), `V3-008` (da smistare), `V3-009` e `V3-010` (corretti su `v3`, rilascio in `T08`) | da decidere passo per passo | in corso |
 | `V3-002` | 2 | studio | **Studio di fattibilità multi-locale** (solo studio e decisione, lo sviluppo sarebbe una v4) | Claude scrive, Fabio decide | da fare |
 | `V3-003` | 3 | studio | **Piano di pubblicazione**: README, caso di studio, LinkedIn, video, CV, racconto da colloquio | Claude scrive, Fabio pubblica | da fare |
 | `V3-004` | 3 | nuova funzione | **Demo** per recruiter e visitatori, descritta sotto; poi tag `v3.2.0` | da decidere | da fare |
-| `V3-005` | 4 | studio | **Il libro**: studio per i colloqui tecnici e guida per altri progetti, in stile Clean Code, su .NET con React e Angular. [Indice e capitolo 1](https://claude.ai/artifact/KiryvEdv8YTcwZTMQXSV5A) approvati il 04/11/2026 | Claude scrive, Fabio studia | in corso |
+| `V3-005` | 4 | studio | **Il libro**: studio per i colloqui tecnici e guida per altri progetti, in stile Clean Code, su .NET con React e Angular. [Libro](https://claude.ai/artifact/KiryvEdv8YTcwZTMQXSV5A): indice e capitoli 1-5 approvati (04-05/11/2026), capitolo 6 in bozza dal 07/11/2026 | Claude scrive, Fabio studia | in corso |
 | `V3-006` | 5 | studio | **Chiusura**: progetto in manutenzione, copie finali, attività ricorrenti | Claude + Fabio | da fare |
 
 Documenti di `V3-001`, `V3-002`, `V3-003` e `V3-005` su Claude Docs, come lo studio della v3.
